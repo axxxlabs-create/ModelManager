@@ -1,0 +1,52 @@
+name: modelmanager
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: modelmanager:1.0.0
+    env_file:
+      - path: app.env
+        required: false
+    environment:
+      MM_DATA_DIR: /var/lib/imagespider
+      IMAGESPIDER_DATA_DIR: /var/lib/imagespider
+      MM_REGISTRATION_OPEN: ${MM_REGISTRATION_OPEN:-0}
+      MM_COOKIE_SECURE: ${MM_COOKIE_SECURE:-0}
+      MM_TRUST_PROXY: ${MM_TRUST_PROXY:-0}
+    ports:
+      - "127.0.0.1:${MM_PORT:-8765}:8765"
+    volumes:
+      - media-data:/var/lib/imagespider
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/v1/health', timeout=3).read()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  worker:
+    image: modelmanager:1.0.0
+    command: ["python", "-m", "modelmanager", "worker"]
+    env_file:
+      - path: app.env
+        required: false
+    environment:
+      MM_DATA_DIR: /var/lib/imagespider
+      IMAGESPIDER_DATA_DIR: /var/lib/imagespider
+    volumes:
+      - media-data:/var/lib/imagespider
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  media-data:

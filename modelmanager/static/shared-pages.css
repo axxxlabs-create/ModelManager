@@ -1,0 +1,57 @@
+.share-workspace,.share-form,.share-extra,.share-choices,.share-meta,.share-workspace .panel,.share-workspace .stack{min-width:0;overflow-wrap:anywhere}
+.share-form,.share-choices,.share-meta,#share-existing:not([hidden]){display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.share-form [hidden]{display:none}
+.share-workspace .button-row,.share-workspace .panel-header,.share-workspace .page-actions{flex-wrap:wrap}
+.share-meta{gap:7px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.share-match,.share-workspace output{color:var(--accent-text);font-size:13px;overflow-wrap:anywhere}
+.share-match:empty{display:none}
+.share-workspace .text-button{white-space:normal;max-width:100%;text-align:left;overflow-wrap:anywhere;display:block}
+.share-workspace .text-button svg{margin-left:5px}
+.share-list{overflow:hidden}
+.share-entry{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);padding:17px 21px;color:var(--text)}
+.share-entry:last-child{border-bottom:none}
+.share-entry:hover,.share-entry:focus-visible{background:var(--surface-hover)}
+.share-desc{flex:1;min-width:0;display:grid;gap:3px}
+.share-desc>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share-desc span,.share-desc small{font-size:12px;color:var(--muted)}
+.share-desc strong{font-size:15px}
+.share-rule{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.3fr) minmax(140px,1fr) auto;align-items:end;gap:12px;padding:0 0 17px;margin:0 0 17px;border-bottom:1px solid var(--border)}
+.share-rule .button-row{min-height:44px}
+.share-workspace .share-form{border-top:1px solid var(--border);margin-top:18px;padding-top:20px}
+.share-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:20px}
+.share-extra{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:12px 17px;margin:15px 0}
+.share-extra summary{font-weight:600;cursor:pointer;color:var(--accent-text)}
+.share-extra[open] summary{margin-bottom:12px}
+.share-extra ul{list-style:none;max-height:55vh;overflow:auto;padding:0;margin:0}
+.share-extra li{padding:6px 0}
+.share-facts{margin:0;display:grid;grid-template-columns:minmax(120px,27%) 1fr;align-items:start;gap:12px 20px}
+.share-facts dt,.share-facts dd{margin:0;min-width:0;white-space:pre-wrap}
+.share-facts dt{color:var(--muted);font-size:13px}
+.share-workspace .share-reader{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;max-height:65vh;overflow:auto;background:var(--bg);color:var(--text);padding:14px;margin:0;border-radius:9px;tab-size:2;user-select:text}
+.share-frame{display:block;border:0;width:100%;height:64vh;border-radius:9px;background:#fff}
+.share-form .share-choices .check-field{align-items:flex-start;overflow-wrap:anywhere}
+.share-choices .check-field:has(input:disabled){opacity:.65}
+@media(max-width:1060px){.share-rule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+  .share-rule,.share-facts{grid-template-columns:minmax(0,1fr)}
+  .share-facts{gap:4px}.share-facts dd:not(:last-child){margin-bottom:10px}
+  .share-entry{padding:15px 13px;gap:9px}.share-entry>.icon-sm,.share-entry>.mini-avatar{display:none}
+  .share-workspace .toolbar-search{flex-basis:100%}.share-workspace .btn{white-space:normal}
+  .share-workspace .panel-header{gap:12px}
+}
+.share-tabs{flex-wrap:wrap;gap:4px 10px;white-space:normal;overflow:visible}
+.share-tabs .tab{padding:10px 9px;min-height:42px;font-size:13px}
+.share-workspace .page-header>div{min-width:0}
+.share-workspace .page-actions{flex-shrink:0}
+.share-workspace .page-actions .btn{white-space:nowrap}
+@media(max-width:1060px){
+  .share-workspace .page-header{flex-direction:column;align-items:stretch}
+  .share-workspace .page-actions{justify-content:flex-start}
+}
+@media(max-width:580px){
+  .share-tabs{gap:2px 8px}
+  .share-tabs .tab{padding:8px 5px;font-size:12px}
+  .share-workspace .page-actions .btn{font-size:12px;padding:8px 10px}
+  .share-workspace .page-actions .btn-ghost{padding-inline:5px}
+  .share-workspace .share-rule .btn{min-height:40px}
+}

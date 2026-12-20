@@ -1,0 +1,35 @@
+# Overlay: docker compose --env-file deploy/.env -f deploy/compose.yaml -f deploy/compose.mariadb.yaml up -d
+# MM_DATABASE_URL must use the host "db" and the same password as MARIADB_PASSWORD.
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: imagespider
+      MARIADB_USER: imagespider
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in deploy/.env}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in deploy/.env}
+    volumes:
+      - database-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+  web:
+    environment:
+      MM_DATABASE_URL: ${MM_DATABASE_URL:?Set MM_DATABASE_URL in deploy/.env to the matching mysql+pymysql URL with host db}
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    environment:
+      MM_DATABASE_URL: ${MM_DATABASE_URL:?Set MM_DATABASE_URL in deploy/.env}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  database-data:

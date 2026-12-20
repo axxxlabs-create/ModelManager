@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="violet" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121c">
+  <meta name="description" content="Model Manager — your models, media, albums, and imports in one workspace.">
+  <title>Model Manager</title>
+  <link rel="icon" href="/manager-static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/manager-static/app.css?v=1.15.0">
+  <script src="/manager-static/profile-lookup.js?v=1.15.0" defer></script>
+  <link rel="stylesheet" href="/manager-static/shared-pages.css?v=1.15.0">
+  <link rel="stylesheet" href="/manager-static/eporner.css?v=1.15.0">
+  <script src="/manager-static/shared-pages.js?v=1.15.0" defer></script>
+  <script src="/manager-static/eporner.js?v=1.15.0" defer></script>
+  <script src="/manager-static/app.js?v=1.15.0" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+    <div class="workspace">
+      <header id="topbar" class="topbar"></header>
+      <main id="main" tabindex="-1" aria-live="polite">
+        <div class="loading-state"><span class="spinner" aria-hidden="true"></span><p>Opening your workspace…</p></div>
+      </main>
+      <footer class="footer"><span>Model Manager <span id="app-version">1.15.0</span></span><span>Your collection. Your control.</span></footer>
+    </div>
+  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript><div class="noscript">Model Manager needs JavaScript for its interface. Enable JavaScript and refresh this page.</div></noscript>
+</body>
+</html>

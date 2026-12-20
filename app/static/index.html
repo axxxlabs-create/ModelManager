@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131a">
+<title>ImageSpider</title>
+<link rel="stylesheet" href="/static/style.css?v=unlimited">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">◈</span><div><b>ImageSpider</b><small>LOCAL IMAGE DISCOVERY</small></div></div>
+  <nav class="top-nav"><a href="/search">Search media</a><div class="stats" id="stats">Loading index…</div></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">YOUR PERSONAL IMAGE INDEX</p>
+    <h1>Find images.<br><span>Follow relevance.</span></h1>
+    <p class="sub">Search your phone library and discover images on websites you choose.</p>
+    <a class="search-launch" href="/search"><span>⌕</span><strong>Open Image & Video Search</strong><small>Search your indexed media</small><b>Search →</b></a>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">DISCOVERY</p><h2>Website crawler</h2></div><span class="pill" id="crawl-pill">IDLE</span></div>
+    <form id="crawl-form">
+      <input name="url" type="url" required placeholder="https://example.org/">
+      <label class="check-label"><input name="unlimited" type="checkbox" value="1" aria-describedby="unlimited-help"> Unlimited crawl</label>
+      <p id="unlimited-help" class="hint">Remove page, depth and per-page media limits. The crawl ends when links run out or you cancel it in the job queue.</p>
+      <div class="form-grid">
+        <label>Page limit<input name="max_pages" type="number" value="200" min="1" max="1000"></label>
+        <label>Depth<input name="max_depth" type="number" value="2" min="0" max="5"></label>
+        <label>Delay (seconds)<input name="delay" type="number" value="2" min="1" max="30"></label>
+        <label>Images / page<input name="max_images" type="number" value="40" min="1" max="100"></label>
+      </div>
+      <label class="check-label"><input name="download_images" type="checkbox" value="1"> Download discovered images to local library</label>
+      <button class="primary" type="submit">Start recursive crawl</button>
+      <p class="hint">Same hostname only · <a href="/#/admin/settings">Web crawling settings</a> control robots.txt checks · optionally mirror images into the shared local library</p>
+    </form>
+    <div class="progress" id="progress" role="status">Waiting for a crawl.</div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">ON-DEVICE INDEX</p><h2>Scan phone media</h2></div></div>
+    <form id="local-form">
+      <input name="folder" value="/storage/emulated/0/Pictures" placeholder="/storage/emulated/0/Pictures">
+      <button class="secondary" type="submit">Index folder</button>
+    </form>
+    <p class="hint">Also try /storage/emulated/0/DCIM, /storage/emulated/0/Movies, or your Download folder. Images and supported videos are indexed; originals are not changed.</p>
+    <div id="local-msg" class="hint"></div>
+  </section>
+
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">SOCIAL ARCHIVE</p><h2>TikTok bulk downloader</h2></div><span class="pill" id="tt-pill">PUBLIC</span></div>
+    <p class="hint">Use <a href="/#/imports?mode=public_media&amp;platform=tiktok">Import URLs</a> for public media or <a href="/#/models">choose a model</a> to import TikTok posts into a private album. No account connection is needed.</p>
+    <div id="tt-legacy" hidden>
+    <form id="tt-form">
+      <label class="hint" for="tt-targets">Profiles: one public profile per line (up to 20)</label>
+      <textarea id="tt-targets" name="targets" rows="3" placeholder="@username&#10;https://www.tiktok.com/@another_creator"></textarea>
+      <label class="hint" for="tt-hashtags">Hashtags: one per line (with or without #; up to 20)</label>
+      <textarea id="tt-hashtags" name="hashtags" rows="3" placeholder="#travel&#10;#photography"></textarea>
+      <div class="form-grid">
+        <label>Posts per profile<input name="max_posts" type="number" value="50" min="1" max="500"></label>
+        <label>Save folder<input name="folder" value="/storage/emulated/0/Download/ImageSpider/TikTok"></label>
+      </div>
+      <div class="button-row"><button class="primary" type="submit">Queue TikTok downloads</button><button class="secondary" type="button" id="tt-stop">Stop</button></div>
+      <p class="hint">Uses gallery-dl for supported public profile posts, videos and photo galleries. Public content only; no private-account bypass. Extractors may stop working when TikTok changes its website.</p>
+    </form>
+    <div class="progress" id="tt-progress">Ready.</div>
+    <pre class="tt-log" id="tt-log"></pre>
+    </div>
+  </section>
+
+
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">IMAGE INTELLIGENCE MANAGER</p><h2>Local image upscaling</h2></div><span class="pill">4× DEFAULT</span></div>
+    <p class="hint">Default jobs run on this device using Real-ESRGAN when available, with Pillow as a fallback. No external key is needed.</p>
+    <div id="upscale-backend-status" class="progress">Checking available upscaling backends…</div>
+    <p class="hint">To use a remote upscaler, configure an HTTPS service in menu 4 and explicitly allow it when queuing images in Search.</p>
+    <a class="search-launch" href="/search"><strong>Choose images to upscale</strong><small>Single image or batch · 2× / 4× · shared job history</small><b>Open search →</b></a>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><p class="eyebrow">TASK MANAGER</p><h2>ImageSpider job queue</h2></div><button class="secondary" id="refresh-jobs" type="button">Refresh queue</button></div>
+    <div id="job-list" class="job-list"><div class="empty">No queued jobs.</div></div>
+  </section>
+
+
+</main>
+<footer>ImageSpider runs on this device at localhost. Crawl only sites you are authorized to access.</footer>
+<script src="/static/app.js?v=unlimited"></script>
+</body></html>

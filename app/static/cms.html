@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318"><title>Model CMS · ImageSpider</title>
+<link rel="stylesheet" href="/static/cms.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/cms"><span class="brand-mark">IS</span><span>ImageSpider <small>MODEL CMS</small></span></a><div id="account" class="account">Not signed in</div></header>
+<main class="shell">
+<section id="auth" class="auth panel">
+ <div><p class="eyebrow">PRIVATE MODEL MANAGEMENT</p><h1>Manage profiles, collections and evidence.</h1><p class="muted">Private by default. Publishing is always an explicit choice. Visual similarity never establishes identity.</p></div>
+ <div class="auth-card">
+  <div class="tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" id="register-tab" data-auth="register">Create account</button></div>
+  <form id="auth-form"><label>Username<input name="username" required minlength="3" maxlength="32" autocomplete="username"></label><label id="email-wrap" hidden>Email (optional)<input name="email" type="email" maxlength="254" autocomplete="email"></label><label>Password<input name="password" type="password" required minlength="12" maxlength="256" autocomplete="current-password"></label><button class="primary" type="submit" id="auth-submit">Sign in</button><p id="auth-message" class="notice"></p></form>
+  <p class="fine">The first account becomes the administrator. Later registration is disabled unless enabled in server configuration.</p>
+ </div>
+</section>
+<section id="workspace" hidden>
+ <nav class="nav">
+  <button class="nav-btn active" data-view="overview">Overview</button><button class="nav-btn" data-view="profile">My profile</button><button class="nav-btn" data-view="galleries">Galleries</button><button class="nav-btn" data-view="candidates">Face candidates</button><button class="nav-btn" data-view="claims">Identity claims</button><button class="nav-btn" data-view="evidence">Metadata evidence</button><button class="nav-btn" data-view="directory">Public directory</button><button class="nav-btn" data-view="favorites">Favorites</button><button class="nav-btn moderator-only" data-view="moderation" hidden>Moderation</button><button class="nav-btn admin-only" data-view="users" hidden>Users & audit</button>
+  <button id="logout" class="logout">Sign out</button>
+ </nav>
+ <section id="view-overview" class="view">
+  <div class="page-head"><div><p class="eyebrow">WORKSPACE</p><h1>Overview</h1><p class="muted">Your model CMS activity and review workload.</p></div><span class="pill" id="role-pill">MEMBER</span></div>
+  <div class="stats" id="stats"></div>
+  <div class="panel note-panel"><h2>Identity & privacy rules</h2><ul><li>Face clustering creates anonymous candidates only.</li><li>Names require user-submitted consent/evidence and administrator approval.</li><li>Public profile and gallery visibility must be selected explicitly.</li><li>Original indexed media is referenced, not copied or modified.</li></ul></div>
+ </section>
+ <section id="view-profile" class="view" hidden><div class="page-head"><div><p class="eyebrow">ACCOUNT</p><h1>My profile</h1></div></div>
+  <form id="profile-form" class="panel form-grid"><label>Display name<input name="display_name" maxlength="80"></label><label>Visibility<select name="visibility"><option value="private">Private</option><option value="public">Public</option></select></label><label class="wide">Bio<textarea name="bio" rows="5" maxlength="2000"></textarea></label><div class="wide"><button class="primary">Save profile</button><span id="profile-message" class="notice"></span></div></form>
+  <form id="password-form" class="panel form-grid"><h2 class="wide">Change password</h2><label>Current password<input name="current_password" type="password" required autocomplete="current-password"></label><label>New password (12+ characters)<input name="new_password" type="password" required minlength="12" maxlength="256" autocomplete="new-password"></label><div class="wide"><button class="primary">Update password</button><span id="password-message" class="notice"></span></div></form>
+ </section>
+ <section id="view-galleries" class="view" hidden><div class="page-head"><div><p class="eyebrow">MEDIA COLLECTIONS</p><h1>Galleries</h1><p class="muted">Collections reference items already in your ImageSpider index.</p></div></div>
+  <form id="gallery-form" class="panel inline-form"><label>Gallery title<input name="title" required maxlength="100" placeholder="Collection title"></label><label>Description<input name="description" maxlength="1000" placeholder="Optional description"></label><label>Visibility<select name="visibility"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></label><button class="primary">Create gallery</button></form>
+  <div id="gallery-list" class="gallery-list"></div><div id="gallery-detail" class="panel" hidden></div>
+ </section>
+ <section id="view-candidates" class="view" hidden><div class="page-head"><div><p class="eyebrow">LOCAL REVIEW</p><h1>Face candidates</h1><p class="muted">Create private anonymous candidate groups from indexed image IDs. Similarity is not identity.</p></div></div>
+  <form id="candidate-form" class="panel inline-form"><label>Indexed image IDs (comma-separated)<input name="image_ids" required placeholder="12, 18, 24"></label><label>Detector/version note<input name="detector_version" maxlength="80" placeholder="YuNet + SFace / version"></label><button class="primary">Create candidate</button></form>
+  <div id="candidate-list" class="candidate-list"></div>
+ </section>
+ <section id="view-claims" class="view" hidden><div class="page-head"><div><p class="eyebrow">CONSENT & EVIDENCE</p><h1>Identity claims</h1><p class="muted">Claims remain private and pending until an administrator reviews the evidence.</p></div></div>
+  <form id="claim-form" class="panel form-grid"><label>Candidate ID<input name="candidate_id" type="number" min="1" required></label><label>Proposed label<input name="proposed_label" maxlength="100" required></label><label>Consent basis<input name="consent_basis" maxlength="300" required placeholder="Describe documented consent or lawful basis"></label><label>Evidence reference<input name="evidence_ref" maxlength="500" placeholder="Source URL or reference"></label><label class="wide">Evidence details<textarea name="evidence_text" rows="3" maxlength="2000" required></textarea></label><label>Visibility<select name="visibility"><option value="private">Private</option><option value="public">Public (requires separate authorization)</option></select></label><label class="check"><input name="consent_confirmed" type="checkbox" required> I confirm documented consent or another lawful basis.</label><label class="check"><input name="adult_subject_confirmed" type="checkbox" required> I confirm the subject is an adult (18+) based on documented evidence.</label><label class="check"><input name="public_display_confirmed" type="checkbox"> I separately authorize public identity display (required for Public visibility).</label><div class="wide"><button class="primary">Submit for review</button><span id="claim-message" class="notice"></span></div></form>
+  <div id="claim-list" class="stack"></div>
+ </section>
+ <section id="view-evidence" class="view" hidden><div class="page-head"><div><p class="eyebrow">PROVENANCE</p><h1>Metadata evidence</h1><p class="muted">Record sourced observations without silently treating assertions as verified facts.</p></div></div>
+  <form id="evidence-form" class="panel form-grid"><label>Subject type<select name="subject_type"><option value="profile">Profile</option><option value="gallery">Gallery</option><option value="candidate">Candidate</option></select></label><label>Subject ID<input name="subject_id" type="number" min="1" required></label><label>Field name<input name="field_name" maxlength="80" required placeholder="e.g. display_name"></label><label>Value<input name="value" maxlength="1000" required></label><label>Source type<select name="source_type"><option value="user_submitted">User submitted</option><option value="source_url">Source URL</option><option value="exif">EXIF</option><option value="filename">Filename</option><option value="other">Other</option></select></label><label>Source reference<input name="source_ref" maxlength="500"></label><label>Confidence (optional)<input name="confidence" type="number" min="0" max="1" step="0.01"></label><label class="wide">Reviewer/context notes<textarea name="notes" rows="2" maxlength="1000"></textarea></label><div class="wide"><button class="primary">Add evidence</button><span id="evidence-message" class="notice"></span></div></form>
+  <div class="inline-form"><label>Load subject evidence<select id="evidence-type"><option value="profile">Profile</option><option value="gallery">Gallery</option><option value="candidate">Candidate</option></select></label><label>Subject ID<input id="evidence-id" type="number" min="1"></label><button id="load-evidence" class="secondary" type="button">Load</button></div><div id="evidence-list" class="stack"></div>
+ </section>
+ <section id="view-directory" class="view" hidden><div class="page-head"><div><p class="eyebrow">DISCOVERY</p><h1>Public directory</h1><p class="muted">Only profiles explicitly published by their owners appear here.</p></div></div><div id="directory-list" class="gallery-list"></div><div id="public-gallery-detail" class="panel" hidden></div></section>
+ <section id="view-favorites" class="view" hidden><div class="page-head"><div><p class="eyebrow">SAVED ITEMS</p><h1>Favorites</h1></div></div><div id="favorites-list" class="gallery-list"></div></section>
+ <section id="view-moderation" class="view" hidden><div class="page-head"><div><p class="eyebrow">TRUST & SAFETY</p><h1>Moderation</h1></div></div><div id="moderation-list" class="stack"></div></section>
+ <section id="view-users" class="view" hidden><div class="page-head"><div><p class="eyebrow">ADMINISTRATION</p><h1>Users & audit</h1></div></div><div id="users-list" class="stack"></div><h2>Recent audit events</h2><div id="audit-list" class="stack"></div></section>
+</section>
+</main>
+<footer>ImageSpider Unified · Model CMS · Local-first · Private by default</footer>
+<script src="/static/cms.js"></script>
+</body></html>

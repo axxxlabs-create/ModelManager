@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131a"><title>Search media · ImageSpider</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/search.css"></head>
+<body class="search-page">
+<header><a class="brand brand-link" href="/"><span class="mark">◈</span><span><b>ImageSpider</b><small>LOCAL MEDIA DISCOVERY</small></span></a><nav class="top-nav"><a href="/">Dashboard</a><span id="index-stats">Loading index…</span></nav></header>
+<main class="search-main">
+ <section class="search-hero"><p class="eyebrow">SEARCH YOUR INDEX</p><h1>Find what you’re <span>looking for.</span></h1>
+  <form id="search-form" class="big-search"><span>⌕</span><input id="query" name="q" placeholder="Search images, videos, subjects, filenames…" autocomplete="off"><button type="submit">Search</button></form>
+  <div class="tabs" role="tablist"><button data-kind="all" class="active">All</button><button data-kind="images">Images</button><button data-kind="videos">Videos</button></div>
+ </section>
+ <section class="reverse-panel" aria-labelledby="reverse-title">
+  <div class="reverse-copy"><p class="eyebrow">VISUAL MATCHING</p><h2 id="reverse-title">Search by image</h2><p>Upload a photo to find visually similar images in your index. Results prioritize closer matches, then larger dimensions.</p></div>
+  <form id="reverse-form" class="reverse-form">
+   <label class="image-drop" for="reverse-file"><span class="upload-icon">＋</span><strong id="reverse-file-label">Choose an image or take a photo</strong><small>JPG, PNG, WebP · up to 8 MB</small><input id="reverse-file" type="file" accept="image/*" capture="environment" required></label>
+   <div class="reverse-actions"><button type="submit" id="reverse-submit">Find similar images</button><button type="button" id="browse-local" class="secondary">Browse phone images</button><button type="button" id="browse-indexed" class="secondary">Browse indexed images</button><button type="button" id="reverse-clear" class="secondary">Clear</button></div>
+  </form>
+  <div id="reverse-status" class="reverse-status" role="status"></div>
+  <section id="reverse-results" class="reverse-results" hidden></section>
+ </section>
+ <section class="toolbar"><div class="filter-group"><label>Source<select id="source"><option value="all">Everywhere</option><option value="web">Web discoveries</option><option value="local">Phone storage</option></select></label>
+ <label>Image discovery<select id="discovered"><option value="all">All discovery methods</option><option value="meta">Metadata</option><option value="json">Structured / embedded JSON</option><option value="css">CSS backgrounds</option><option value="img">Image tags</option><option value="anchor">Image links</option><option value="link">Link previews</option></select></label>
+ <label>Sort<select id="sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="title">Title</option></select></label></div><div class="batch-upscale"><label id="allow-hybrid-control" hidden><input type="checkbox" id="allow-hybrid" autocomplete="off"> Allow sending originals to the configured remote upscaler for the next job</label><button id="upscale-selected-4" type="button" class="primary" disabled>Upscale selected 4× · Default</button><button id="upscale-selected-2" type="button" class="secondary" disabled>Upscale selected 2×</button></div><span id="count">0 results</span></section>
+ <section id="results" class="results-grid"><div class="empty">Search your indexed media or start a website crawl from the dashboard.</div></section>
+ <button id="more" class="secondary more" hidden>Load more</button>
+</main>
+<dialog id="image-browser" class="image-browser"><button id="close-browser" class="browser-close" type="button" aria-label="Close">×</button><div class="browser-heading"><p class="eyebrow">CHOOSE A QUERY IMAGE</p><h2 id="browser-title">Browse images</h2><p id="browser-location"></p></div><div id="browser-tools"><button id="browser-parent" type="button" class="secondary" hidden>↑ Parent folder</button><input id="browser-query" placeholder="Filter indexed images…" autocomplete="off" hidden></div><div id="browser-list" class="browser-list"><p class="empty">Loading…</p></div><button id="browser-more" type="button" class="secondary" hidden>Load more</button></dialog>
+<dialog id="lightbox"><button id="close-lightbox" aria-label="Close">×</button><img id="lightbox-img" alt=""><p id="lightbox-caption"></p></dialog>
+<section class="reverse-status" aria-label="Upscaling backend">Local upscaling · 4× default · Real-ESRGAN or Pillow</section><section id="upscale-status" class="reverse-status" role="status" aria-live="polite"></section><footer>ImageSpider · Search runs locally on this device. Respect website access rules.</footer><script src="/static/search.js?v=1.9.0"></script></body></html>

@@ -1,0 +1,3 @@
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3
+# Optional Ubuntu/local engine. Termux: use compatible native OpenCV packages.

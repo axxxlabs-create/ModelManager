@@ -1,0 +1,28 @@
+[Unit]
+Description=Model Manager local face comparison service
+After=network-online.target modelmanager-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=imagespider
+Group=imagespider
+WorkingDirectory=/opt/modelmanager
+EnvironmentFile=/etc/imagespider/modelmanager.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/modelmanager/.venv/bin/python mm_faces.py run
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/imagespider
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

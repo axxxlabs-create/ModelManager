@@ -1,0 +1,45 @@
+/* Directory preview follows the selected workspace theme. */
+#eporner{min-width:0;overflow-wrap:anywhere}
+#eporner [hidden]{display:none}
+#eporner .panel-header,#eporner .pagination{flex-wrap:wrap;gap:12px}
+#eporner fieldset{border:0;min-inline-size:0;margin:0;padding:0}
+#eporner .stack,#eporner .stack-sm,#eporner.stack{grid-template-columns:minmax(0,1fr)}
+#eporner .check-field,#eporner .text-button{font-size:13px}
+#eporner .check-field input{width:17px;height:17px;margin-top:2px}
+#eporner .btn[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+#eporner .notice{margin:0}
+#eporner summary{color:var(--accent-text);cursor:pointer;font-size:13px}
+#eporner details p{font-size:13px;margin-top:7px;color:var(--muted)}
+#eporner .ep-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ep-pages section{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-raised)}
+#eporner .ep-pages a{font-weight:600;font-size:14px}
+.ep-pages input{display:block;width:100%;font-size:12px;padding:8px}
+.ep-pages output{font-size:12px;color:var(--muted)}
+.ep-pages output p{color:var(--red);margin:8px 0}
+.ep-pages output .badge{font-size:12px}
+#ep-summary{font-size:13px;color:var(--muted)}
+#ep-toolbar,#ep-result{scroll-margin-top:100px}
+#ep-toolbar input{flex:1 1 190px;padding:9px 12px;font-size:13px}
+#ep-toolbar select{font-size:13px;padding:9px 12px}
+.ep-model{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.ep-model .check-field{flex:1;min-width:0}
+.ep-model .ep-info{display:grid;gap:4px;min-width:0}
+.ep-model .ep-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.ep-model .ep-status a{font-size:12px}
+.ep-model .ep-info small{color:var(--muted)}
+#eporner .pagination{padding:0}
+#ep-result:empty{display:none}
+#ep-result:not(:empty){display:grid;gap:10px}
+@media(max-width:960px){
+  #eporner .ep-pages{grid-template-columns:minmax(0,1fr)}
+  #eporner .ep-pages section{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  #eporner .ep-pages input{flex-basis:100%}
+}
+@media(max-width:760px){
+  #eporner .btn{min-height:44px}
+  #eporner .check-field{padding-block:4px}
+  #eporner .ep-model{align-items:stretch;flex-direction:column;gap:5px}
+  #eporner .ep-model .ep-status{justify-content:flex-start;padding-left:27px}
+  #eporner .ep-model .text-button{min-height:32px}
+  #eporner .ep-pages a{min-height:34px}
+}
